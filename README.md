@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Overview
 
-## Getting Started
+This project spins up a ChatGPT-style web client with a Next.js frontend and an API Route proxying requests to the OpenAI Responses API (`gpt-4o-mini`). The interface supports persistent conversation history, quick keyboard submission, and clear loading/error states.
 
-First, run the development server:
+## Prerequisites
+
+- Node.js 18.18+ or 20+
+- An OpenAI API key with access to the Responses API
+
+## 1. Create an OpenAI API Key
+
+1. Sign in (or create an account) at [https://platform.openai.com/](https://platform.openai.com/).
+2. Navigate to **API Keys** → **Create new secret key**.
+3. Copy the key and store it securely. You will not be able to view it again from the dashboard.
+
+> Newly created accounts may need to set up billing or add credits before API calls are enabled.
+
+## 2. Configure Environment Variables
+
+Create a local environment file and add your key:
+
+```bash
+cp .env.example .env.local # if the file exists, otherwise create it manually
+```
+
+```bash
+echo "OPENAI_API_KEY=sk-your-key-here" >> .env.local
+```
+
+The application reads `OPENAI_API_KEY` on the server side and never exposes it to the browser.
+
+## 3. Install Dependencies
+
+```bash
+npm install
+```
+
+## 4. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to join the conversation. Press `Enter` to send a message, or `Shift+Enter` for a new line.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Builds
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The API route lives at `app/api/chat/route.ts` and proxies requests to OpenAI.
+- Update the `model` field in that file if you prefer a different capability/price point.
+- Rate limits, usage, and costs are determined by your OpenAI account configuration.
